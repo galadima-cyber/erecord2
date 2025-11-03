@@ -36,7 +36,11 @@ export default function AdminSessionsPage() {
 
   const fetchSessions = async () => {
     try {
-      const { data } = await supabase.from("sessions").select("*").order("start_time", { ascending: false })
+      // FIX: Use correct table name for system sessions
+      const { data } = await supabase
+        .from("attendance_sessions")
+        .select("*")
+        .order("session_date", { ascending: false })
 
       setSessions(data || [])
       setFilteredSessions(data || [])
